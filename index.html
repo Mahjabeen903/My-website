@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mahjabeen — BS Mathematics, Machine Learning &amp; Optimization</title>
+    <meta
+      name="description"
+      content="Academic portfolio of Mahjabeen, BS Mathematics at CASPAM, Bahauddin Zakariya University, Multan, applying mathematics, optimization, and machine learning to practical real-life projects."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Mahjabeen — BS Mathematics, Machine Learning &amp; Optimization" />
+    <meta
+      property="og:description"
+      content="Explore Mahjabeen's BS Mathematics coursework, GitHub projects, verified AI certificates, and interactive Project Lab simulations."
+    />
+    <meta property="og:site_name" content="Mahjabeen" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Mahjabeen — BS Mathematics, Machine Learning &amp; Optimization" />
+    <meta
+      name="twitter:description"
+      content="Academic portfolio of Mahjabeen, BS Mathematics at CASPAM, Bahauddin Zakariya University, Multan, focusing on optimization, machine learning, and real-world applications."
+    />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("mahjabeen_theme_preference");
+        var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Mahjabeen",
+        "jobTitle": "BS Mathematics",
+        "email": "mailto:mahjbeen6122@gmail.com",
+        "description": "BS Mathematics at CASPAM, Bahauddin Zakariya University, Multan, applying optimization, linear algebra, and machine learning to real-world projects.",
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "Bahauddin Zakariya University, Multan"
+        },
+        "sameAs": [
+          "https://github.com/Mahjabeen903",
+          "https://www.linkedin.com/in/mahjabeen-516b14294/"
+        ],
+        "knowsAbout": [
+          "Optimization Theory",
+          "Linear Algebra",
+          "Numerical Methods",
+          "Machine Learning",
+          "Applied Mathematics"
+        ]
+      }
+    </script>
+  </head>
+  <body data-page="home" data-base="">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+
+    <div id="site-header-host"></div>
+
+    <main id="main-content">
+      <!-- 1. Hero -->
+      <section class="hero">
+        <div class="container hero__grid">
+          <div class="hero__content">
+            <span id="hero-eyebrow" class="eyebrow">Mathematics · Machine Learning · Optimization</span>
+            <h1 id="hero-name">Mahjabeen</h1>
+            <p id="hero-title" class="hero__title-line">BS Mathematics · CASPAM, Bahauddin Zakariya University, Multan</p>
+            <p id="hero-statement" class="hero__statement">
+              I use optimization, linear algebra, and machine learning to solve everyday problems through practical code. My focus connects clear mathematical ideas with working applications people can use.
+            </p>
+            <div class="btn-group">
+              <a class="btn btn--primary" href="projects.html">Explore projects</a>
+              <a class="btn btn--secondary" href="lab/index.html">Open Project Lab</a>
+              <a id="hero-cv-btn" class="btn btn--ghost" href="cv.html">Download CV</a>
+            </div>
+          </div>
+
+          <aside class="hero-sim-card" aria-label="Interactive gradient descent simulation">
+            <div class="hero-sim-card__top">
+              <span class="hero-sim-card__title">Live Simulation: Gradient Descent</span>
+              <span id="hero-sim-readout" class="hero-sim-card__readout">step 0 · f(x,y) = 0.00</span>
+            </div>
+            <div class="hero-sim-canvas-wrap">
+              <canvas id="hero-sim-canvas" aria-label="Animated gradient descent trajectory on elliptical level curves"></canvas>
+            </div>
+            <div class="hero-sim-controls">
+              <label class="hero-sim-slider" for="hero-sim-lr">
+                <span>&eta; = <span id="hero-sim-lr-val">0.14</span></span>
+                <input id="hero-sim-lr" type="range" min="0.04" max="0.34" step="0.02" value="0.14" />
+              </label>
+              <div class="hero-sim-btns">
+                <button id="hero-sim-toggle" class="hero-sim-btn" type="button">Pause</button>
+                <button id="hero-sim-reset" class="hero-sim-btn" type="button">Restart</button>
+              </div>
+            </div>
+            <p class="hero-sim-caption">Click anywhere on the contour plot to drop a new starting point and watch convergence.</p>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 2. Stats Strip -->
+      <section class="stats-strip" aria-label="Academic snapshot">
+        <div class="container">
+          <div id="home-stats-grid" class="stats-grid"></div>
+        </div>
+      </section>
+
+      <!-- 3. Highlights Carousel -->
+      <section class="section section--alt" aria-labelledby="highlights-heading">
+        <div class="container">
+          <div class="section-header section-header--split">
+            <div>
+              <span class="eyebrow">Highlights</span>
+              <h2 id="highlights-heading">From mathematical structure <em>to practical impact.</em></h2>
+            </div>
+            <div class="carousel-controls" aria-label="Highlights carousel controls">
+              <button id="carousel-prev" class="carousel-btn" type="button" aria-label="Previous slide">&larr; Prev</button>
+              <button id="carousel-next" class="carousel-btn" type="button" aria-label="Next slide">Next &rarr;</button>
+              <button id="carousel-pause" class="carousel-btn" type="button" aria-pressed="false">Pause</button>
+            </div>
+          </div>
+
+          <div class="carousel-viewport" aria-live="polite">
+            <div id="highlights-track" class="carousel-track"></div>
+          </div>
+
+          <div class="carousel-dots">
+            <div id="highlights-dots" class="carousel-dot-list" role="tablist" aria-label="Select highlight story"></div>
+            <div id="highlights-counter" class="carousel-counter">01 / 05</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Areas of Interest -->
+      <section class="section" aria-labelledby="areas-heading">
+        <div class="container">
+          <div class="section-header section-header--split">
+            <div>
+              <span class="eyebrow">Areas of Interest</span>
+              <h2 id="areas-heading">Four questions that guide <em>my study.</em></h2>
+              <p class="lead">
+                Core mathematical pillars connecting theory with practical, real-life projects.
+              </p>
+            </div>
+            <a class="inline-link" href="lab/index.html">Explore live simulations &rarr;</a>
+          </div>
+          <div id="home-areas-grid" class="cards-grid-2"></div>
+        </div>
+      </section>
+
+      <!-- 5. Coursework and Skills Marquee -->
+      <section class="marquee-band" aria-labelledby="skills-heading">
+        <div class="container">
+          <div class="marquee-header">
+            <div>
+              <span class="eyebrow">Coursework &amp; Technical Stack</span>
+              <h2 id="skills-heading" style="font-size: 1.5rem;">Foundations &amp; tools in <em>daily practice.</em></h2>
+            </div>
+            <a class="inline-link" href="courses.html">Full coursework table &rarr;</a>
+          </div>
+        </div>
+        <div class="marquee-track-wrap">
+          <div id="skills-marquee-track" class="marquee-track"></div>
+        </div>
+      </section>
+
+      <!-- 6. Selected Projects -->
+      <section class="section" aria-labelledby="projects-heading">
+        <div class="container">
+          <div class="section-header section-header--split">
+            <div>
+              <span class="eyebrow">Selected Projects</span>
+              <h2 id="projects-heading">Turning theory into <em>working prototypes.</em></h2>
+              <p class="lead">
+                Quantitative studies, Python implementations, and browser-based mathematical tools.
+              </p>
+            </div>
+            <a class="inline-link" href="projects.html">All projects &rarr;</a>
+          </div>
+          <div id="home-projects-grid" class="cards-grid-3"></div>
+        </div>
+      </section>
+
+      <!-- 7. Learning and Certifications -->
+      <section class="section section--alt" aria-labelledby="learning-heading">
+        <div class="container">
+          <div class="section-header section-header--split">
+            <div>
+              <span class="eyebrow">Learning &amp; Certifications</span>
+              <h2 id="learning-heading">Structured coursework &amp; <em>continuous study.</em></h2>
+            </div>
+            <a class="inline-link" href="certifications.html">View all certifications &rarr;</a>
+          </div>
+          <ol id="home-learning-timeline" class="timeline"></ol>
+        </div>
+      </section>
+
+      <!-- 8. Goals -->
+      <section class="section" aria-labelledby="goals-heading">
+        <div class="container goals-layout">
+          <div>
+            <span class="eyebrow">Looking Ahead</span>
+            <h2 id="goals-heading">Applying mathematics to <em>real-life projects.</em></h2>
+            <div id="home-goals-copy"></div>
+          </div>
+          <aside id="home-goals-pillars" class="goals-principles" aria-label="Core practical principles"></aside>
+        </div>
+      </section>
+
+      <!-- 9. Contact CTA Band -->
+      <section class="section section--navy cta-band" aria-labelledby="cta-heading">
+        <div class="container cta-band__inner">
+          <div class="cta-band__copy">
+            <span class="eyebrow">Start a Conversation</span>
+            <h2 id="cta-heading">Open to collaborations &amp; <em>real-world projects.</em></h2>
+            <p class="lead">
+              I welcome conversations about practical mathematics projects, machine learning applications, and software collaborations.
+            </p>
+          </div>
+          <div class="cta-band__actions">
+            <a id="cta-email-link" class="btn btn--gold-on-navy" href="mailto:mahjbeen6122@gmail.com">mahjbeen6122@gmail.com</a>
+            <a class="btn btn--outline-on-navy" href="contact.html">Contact form &rarr;</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 11. Footer -->
+    <div id="site-footer-host"></div>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>

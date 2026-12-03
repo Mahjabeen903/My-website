@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Mahjabeen monogram">
+  <rect width="64" height="64" rx="14" fill="#0f2444"/>
+  <rect x="4" y="4" width="56" height="56" rx="11" fill="none" stroke="#60a5fa" stroke-opacity="0.4" stroke-width="1.5"/>
+  <path d="M16 45V19h4.6l11.4 16.4L43.4 19H48v26h-4.5V26.8L33 41.8h-2L20.5 26.8V45H16z" fill="#ffffff"/>
+  <circle cx="49" cy="15" r="3" fill="#60a5fa"/>
+</svg>

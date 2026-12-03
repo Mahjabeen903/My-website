@@ -1,0 +1,6 @@
+{
+  "name": "Mahjabeen — Mathematics & Research Portfolio",
+  "description": "Personal academic website for Mahjabeen, BS Mathematics at Bahauddin Zakariya University, Multan, focusing on optimization, machine learning, and applied analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

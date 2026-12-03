@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project Lab — Mahjabeen</title>
+    <meta
+      name="description"
+      content="Interactive mathematical tools and simulations built in vanilla JavaScript: EOQ calculator, demand smoothing forecaster, linear regression playground, and Monte Carlo pi simulator."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Project Lab — Mahjabeen" />
+    <meta
+      property="og:description"
+      content="Experiment with live optimization, time-series smoothing, ordinary least squares regression, and Monte Carlo simulation in the browser."
+    />
+    <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("mahjabeen_theme_preference");
+        var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
+  </head>
+  <body data-page="lab" data-base="../">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div id="site-header-host"></div>
+
+    <main id="main-content">
+      <section class="page-hero">
+        <div class="container page-hero__inner">
+          <span class="eyebrow">Project Lab</span>
+          <h1>Interactive models, <em>live in the browser.</em></h1>
+          <p class="lead">
+            Small, transparent mathematical tools and simulations written in pure vanilla JavaScript. Change inputs or edit data points directly to observe how assumptions shape each model's behavior.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" aria-label="Interactive mathematical tools">
+        <div class="container lab-stack">
+          <!-- Tool A: EOQ & Reorder-Point Calculator -->
+          <article class="lab-card" aria-labelledby="eoq-heading">
+            <div class="lab-card__header">
+              <div>
+                <span class="eyebrow">01 · Inventory Optimization</span>
+                <h2 id="eoq-heading">EOQ &amp; Reorder-Point <em>Calculator</em></h2>
+              </div>
+              <span style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-muted);">
+                Q* = &radic;(2DS / H)
+              </span>
+            </div>
+
+            <div class="lab-grid">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="eoq-demand">Annual Demand (D, units/yr)</label>
+                  <input id="eoq-demand" type="number" min="1" step="10" value="4800" />
+                </div>
+                <div class="field">
+                  <label for="eoq-order-cost">Ordering Cost (S, per order)</label>
+                  <input id="eoq-order-cost" type="number" min="0.1" step="1" value="65" />
+                </div>
+                <div class="field">
+                  <label for="eoq-hold-cost">Holding Cost (H, /unit/yr)</label>
+                  <input id="eoq-hold-cost" type="number" min="0.1" step="0.5" value="4.5" />
+                </div>
+                <div class="field">
+                  <label for="eoq-lead-time">Lead Time (L, days)</label>
+                  <input id="eoq-lead-time" type="number" min="0" step="1" value="6" />
+                </div>
+                <div class="field">
+                  <label for="eoq-days">Operating Days / Year</label>
+                  <input id="eoq-days" type="number" min="1" max="366" step="1" value="300" />
+                </div>
+                <div class="field">
+                  <label for="eoq-safety">Safety Stock (SS, units)</label>
+                  <input id="eoq-safety" type="number" min="0" step="5" value="40" />
+                </div>
+              </div>
+
+              <div>
+                <div class="lab-results-grid">
+                  <div class="lab-metric">
+                    <div class="lab-metric__label">Optimal Order Q*</div>
+                    <div id="eoq-out-q" class="lab-metric__value">0</div>
+                  </div>
+                  <div class="lab-metric">
+                    <div class="lab-metric__label">Reorder Point (ROP)</div>
+                    <div id="eoq-out-rop" class="lab-metric__value">0</div>
+                  </div>
+                  <div class="lab-metric">
+                    <div class="lab-metric__label">Min. Annual Order+Hold Cost</div>
+                    <div id="eoq-out-cost" class="lab-metric__value">0</div>
+                  </div>
+                  <div class="lab-metric">
+                    <div class="lab-metric__label">Orders / Year</div>
+                    <div id="eoq-out-orders" class="lab-metric__value">0</div>
+                  </div>
+                  <div class="lab-metric">
+                    <div class="lab-metric__label">Cycle Length</div>
+                    <div id="eoq-out-cycle" class="lab-metric__value">0</div>
+                  </div>
+                  <div class="lab-metric">
+                    <div class="lab-metric__label">Daily Demand</div>
+                    <div id="eoq-out-daily" class="lab-metric__value">0</div>
+                  </div>
+                </div>
+
+                <div class="canvas-box">
+                  <canvas id="eoq-canvas" aria-label="EOQ total, holding, and ordering cost curves"></canvas>
+                  <div class="lab-legend">
+                    <span class="lab-legend-item"><span class="legend-swatch" style="background: #1e40af;"></span>Total Cost</span>
+                    <span class="lab-legend-item"><span class="legend-swatch" style="background: #b45309;"></span>Holding Cost</span>
+                    <span class="lab-legend-item"><span class="legend-swatch" style="background: #475569;"></span>Ordering Cost</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="model-note">
+              <strong>Model and limitations:</strong> Classical EOQ minimizes <em>TC(Q) = (D/Q)S + (Q/2)H</em>, where ordering and holding costs balance at <em>Q*</em>, and computes reorder point as <em>ROP = (D / days) &times; L + SS</em>. It assumes constant, known demand, fixed unit costs (no quantity discounts), instantaneous replenishment, and zero stockouts.
+            </div>
+          </article>
+
+          <!-- Tool B: Demand Forecaster (SMA & Exponential Smoothing) -->
+          <article class="lab-card" aria-labelledby="fc-heading">
+            <div class="lab-card__header">
+              <div>
+                <span class="eyebrow">02 · Time-Series Forecasting</span>
+                <h2 id="fc-heading">Moving Average &amp; Exponential Smoothing <em>Forecaster</em></h2>
+              </div>
+              <span style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-muted);">
+                F<sub>t+1</sub> = &alpha;y<sub>t</sub> + (1&minus;&alpha;)F<sub>t</sub>
+              </span>
+            </div>
+
+            <div class="lab-grid">
+              <div class="form-grid">
+                <div class="field field--full">
+                  <label for="fc-preset">Sample Demand Pattern</label>
+                  <select id="fc-preset">
+                    <option value="steady">Steady Growth with Noise</option>
+                    <option value="seasonal">Periodic / Seasonal Swings</option>
+                    <option value="step">Sudden Level Shift</option>
+                  </select>
+                </div>
+                <div class="field field--full">
+                  <label for="fc-series">Historical Demand Series (comma-separated)</label>
+                  <textarea id="fc-series" rows="3">120, 126, 118, 132, 129, 135, 141, 138, 145, 149, 143, 152</textarea>
+                </div>
+                <div class="field">
+                  <label for="fc-window">SMA Window (k periods)</label>
+                  <input id="fc-window" type="number" min="1" max="12" step="1" value="3" />
+                </div>
+                <div class="field">
+                  <label for="fc-alpha">Smoothing &alpha; (<span id="fc-alpha-val">0.35</span>)</label>
+                  <input id="fc-alpha" type="range" min="0.05" max="0.95" step="0.05" value="0.35" />
+                </div>
+              </div>
+
+              <div>
+                <div class="lab-results-grid">
+                  <div class="lab-metric">
+                    <div class="lab-metric__label">Next-Period SMA</div>
+                    <div id="fc-out-sma" class="lab-metric__value">0</div>
+                  </div>
+                  <div class="lab-metric">
+                    <div class="lab-metric__label">Next-Period Exp. Smoothing</div>
+                    <div id="fc-out-ses" class="lab-metric__value">0</div>
+                  </div>
+                  <div class="lab-metric">
+                    <div class="lab-metric__label">In-Sample RMSE (SMA / SES)</div>
+                    <div id="fc-out-rmse" class="lab-metric__value">0</div>
+                  </div>
+                </div>
+
+                <div class="canvas-box">
+                  <canvas id="fc-canvas" aria-label="Time series demand forecast canvas chart"></canvas>
+                  <div class="lab-legend">
+                    <span class="lab-legend-item"><span class="legend-swatch" style="background: #0f2444;"></span>Actual Demand</span>
+                    <span class="lab-legend-item"><span class="legend-swatch" style="background: #b45309;"></span>Simple Moving Average</span>
+                    <span class="lab-legend-item"><span class="legend-swatch" style="background: #1e40af;"></span>Exponential Smoothing</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="model-note">
+              <strong>Model and limitations:</strong> Simple Moving Average weights the last <em>k</em> observations equally, while Simple Exponential Smoothing applies geometrically decaying weights controlled by <em>&alpha;</em>. Both models capture level changes but systematically lag sustained trends and do not model seasonality directly (which requires Holt's or Holt-Winters extensions).
+            </div>
+          </article>
+
+          <!-- Tool C: Linear Regression Playground -->
+          <article class="lab-card" aria-labelledby="reg-heading">
+            <div class="lab-card__header">
+              <div>
+                <span class="eyebrow">03 · Statistical Learning</span>
+                <h2 id="reg-heading">Ordinary Least Squares <em>Playground</em></h2>
+              </div>
+              <span style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-muted);">
+                min &Sigma;(y<sub>i</sub> &minus; &beta;&#8320; &minus; &beta;&#8321;x<sub>i</sub>)&sup2;
+              </span>
+            </div>
+
+            <div class="lab-grid">
+              <div>
+                <p style="margin: 0 0 14px; font-size: 0.92rem; color: var(--text-secondary);">
+                  Click anywhere on the plot to add a point, click an existing point to remove it, or enter coordinates below.
+                </p>
+                <div class="form-grid">
+                  <div class="field">
+                    <label for="reg-add-x">x (0 – 10)</label>
+                    <input id="reg-add-x" type="number" min="0" max="10" step="0.1" value="5.0" />
+                  </div>
+                  <div class="field">
+                    <label for="reg-add-y">y (0 – 10)</label>
+                    <input id="reg-add-y" type="number" min="0" max="10" step="0.1" value="5.8" />
+                  </div>
+                </div>
+                <div class="btn-group" style="margin-top: 14px;">
+                  <button id="reg-add-btn" class="btn btn--primary" type="button">Add point</button>
+                  <button id="reg-reset-btn" class="btn btn--secondary" type="button">Reset sample</button>
+                  <button id="reg-clear-btn" class="btn btn--ghost" type="button">Clear all</button>
+                </div>
+
+                <label style="display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; font-size: 0.9rem; cursor: pointer;">
+                  <input id="reg-show-residuals" type="checkbox" checked />
+                  <span>Show vertical residuals</span>
+                </label>
+
+                <div id="reg-points-list" class="points-list" aria-label="Current data points"></div>
+              </div>
+
+              <div>
+                <div class="lab-results-grid">
+                  <div class="lab-metric">
+                    <div class="lab-metric__label">Fitted Equation</div>
+                    <div id="reg-out-eq" class="lab-metric__value" style="font-size: 1.05rem;">—</div>
+                  </div>
+                  <div class="lab-metric">
+                    <div class="lab-metric__label">R&sup2; (Pearson r)</div>
+                    <div id="reg-out-r2" class="lab-metric__value" style="font-size: 1.05rem;">—</div>
+                  </div>
+                  <div class="lab-metric">
+                    <div class="lab-metric__label">RMSE</div>
+                    <div id="reg-out-rmse" class="lab-metric__value">0</div>
+                  </div>
+                </div>
+
+                <div class="canvas-box canvas-box--interactive">
+                  <canvas id="reg-canvas" aria-label="Interactive scatter plot and least-squares regression line"></canvas>
+                  <div class="lab-legend">
+                    <span class="lab-legend-item"><span class="legend-swatch" style="background: #0f2444;"></span>Observations</span>
+                    <span class="lab-legend-item"><span class="legend-swatch" style="background: #1e40af;"></span>OLS Best-Fit Line</span>
+                    <span class="lab-legend-item"><span class="legend-swatch" style="background: #b45309;"></span>Residuals</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="model-note">
+              <strong>Model and limitations:</strong> Ordinary Least Squares finds the unique line minimizing the sum of squared vertical residuals. Because errors are squared, high-leverage outliers (try clicking near the corners) pull the fitted slope strongly; OLS also assumes a linear relationship and roughly constant error variance across <em>x</em>.
+            </div>
+          </article>
+
+          <!-- Tool D: Monte Carlo Pi & Convergence Simulation -->
+          <article class="lab-card" aria-labelledby="mc-heading">
+            <div class="lab-card__header">
+              <div>
+                <span class="eyebrow">04 · Stochastic Simulation</span>
+                <h2 id="mc-heading">Monte Carlo &pi; &amp; Convergence <em>Simulator</em></h2>
+              </div>
+              <span style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-muted);">
+                &pi; &approx; 4 &middot; (N<sub>in</sub> / N)
+              </span>
+            </div>
+
+            <div class="lab-grid">
+              <div>
+                <p style="margin: 0 0 14px; font-size: 0.92rem; color: var(--text-secondary);">
+                  Stream random uniform points <em>(x, y) &isin; [0, 1]&sup2;</em> and observe how the quarter-circle hit ratio converges toward &pi; as sample count grows.
+                </p>
+                <div class="form-grid">
+                  <div class="field field--full">
+                    <label for="mc-speed">Sampling Speed</label>
+                    <select id="mc-speed">
+                      <option value="slow">Slow (12 samples / frame)</option>
+                      <option value="normal" selected>Normal (50 samples / frame)</option>
+                      <option value="fast">Fast (200 samples / frame)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="btn-group">
+                  <button id="mc-toggle" class="btn btn--primary" type="button">Pause</button>
+                  <button id="mc-step" class="btn btn--secondary" type="button">+250 Samples</button>
+                  <button id="mc-reset" class="btn btn--ghost" type="button">Reset</button>
+                </div>
+              </div>
+
+              <div>
+                <div class="lab-results-grid lab-results-grid--2">
+                  <div class="lab-metric">
+                    <div class="lab-metric__label">Total Samples (N)</div>
+                    <div id="mc-out-n" class="lab-metric__value">0</div>
+                  </div>
+                  <div class="lab-metric">
+                    <div class="lab-metric__label">Inside Quarter-Circle (N<sub>in</sub>)</div>
+                    <div id="mc-out-in" class="lab-metric__value">0</div>
+                  </div>
+                  <div class="lab-metric">
+                    <div class="lab-metric__label">Estimated &pi;</div>
+                    <div id="mc-out-pi" class="lab-metric__value">0.0000</div>
+                  </div>
+                  <div class="lab-metric">
+                    <div class="lab-metric__label">Absolute Error |&pi;&#770; &minus; &pi;|</div>
+                    <div id="mc-out-err" class="lab-metric__value">0.0000</div>
+                  </div>
+                </div>
+
+                <div class="canvas-box">
+                  <canvas id="mc-canvas" aria-label="Monte Carlo quarter-circle sampling and pi convergence chart"></canvas>
+                  <div class="lab-legend">
+                    <span class="lab-legend-item"><span class="legend-swatch" style="background: #1e40af;"></span>Inside Circle (x&sup2; + y&sup2; &le; 1)</span>
+                    <span class="lab-legend-item"><span class="legend-swatch" style="background: #b45309;"></span>Outside Circle</span>
+                    <span class="lab-legend-item"><span class="legend-swatch" style="background: #475569;"></span>True &pi; &approx; 3.14159</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="model-note">
+              <strong>Model and limitations:</strong> By the Law of Large Numbers, the sample proportion of points inside the unit quarter-circle approaches its geometric area &pi;/4. Standard Monte Carlo error shrinks at rate <em>O(N<sup>&minus;1/2</sup>)</em>—so cutting the error by a factor of 10 requires roughly 100&times; more random samples, making naive sampling slower than deterministic quadrature in low dimensions.
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer-host"></div>
+    <script src="../script.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Coursework — Mahjabeen</title>
+    <meta
+      name="description"
+      content="BS Mathematics coursework table at CASPAM, Bahauddin Zakariya University, Multan for Mahjabeen."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Coursework — Mahjabeen" />
+    <meta
+      property="og:description"
+      content="CASPAM, Bahauddin Zakariya University, Multan BS Mathematics coursework completed and in progress by Mahjabeen."
+    />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("mahjabeen_theme_preference");
+        var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
+  </head>
+  <body data-page="courses" data-base="">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div id="site-header-host"></div>
+
+    <main id="main-content">
+      <section class="page-hero">
+        <div class="container page-hero__inner">
+          <span class="eyebrow">Learning · Coursework</span>
+          <h1>Core mathematical <em>training.</em></h1>
+          <p class="lead">
+            BS Mathematics coursework at CASPAM (Centre for Advanced Studies in Pure &amp; Applied Mathematics), Bahauddin Zakariya University, Multan—spanning 7th-semester specialization courses and core mathematical foundations.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" aria-label="Coursework table">
+        <div class="container">
+          <div id="courses-filter-bar" class="filter-bar" role="group" aria-label="Filter courses by subject area"></div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Term</th>
+                  <th scope="col">Course Title</th>
+                  <th scope="col">Domain</th>
+                  <th scope="col">Key Concepts &amp; Skills</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody id="courses-table-body"></tbody>
+            </table>
+          </div>
+          <div class="btn-group">
+            <a class="btn btn--secondary" href="certifications.html">View certifications &rarr;</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer-host"></div>
+    <script src="script.js" defer></script>
+  </body>
+</html>

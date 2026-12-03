@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Certifications — Mahjabeen</title>
+    <meta
+      name="description"
+      content="Verified credentials and certificates of Mahjabeen in Generative AI, Agentic AI, and Google AI."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Certifications — Mahjabeen" />
+    <meta
+      property="og:description"
+      content="Verified certificates from Pak Angels, Google, and Pearson via Coursera."
+    />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("mahjabeen_theme_preference");
+        var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
+  </head>
+  <body data-page="certifications" data-base="">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div id="site-header-host"></div>
+
+    <main id="main-content">
+      <section class="page-hero">
+        <div class="container page-hero__inner">
+          <span class="eyebrow">Learning · Certifications</span>
+          <h1>Verified credentials &amp; <em>continuous study.</em></h1>
+          <p class="lead">
+            Complementing my BS Mathematics studies with Credly-verified digital badges and hands-on training in generative AI, agentic applications, PyTorch, and Google AI workflows. Inspect any badge or open its Credly verification record and credential PDF below.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" aria-label="Credentials and badges gallery">
+        <div class="container">
+          <div id="certificates-gallery" class="cards-grid-2"></div>
+        </div>
+      </section>
+
+      <section class="section section--alt" aria-labelledby="cert-timeline-heading">
+        <div class="container">
+          <div class="section-header">
+            <span class="eyebrow">Chronology</span>
+            <h2 id="cert-timeline-heading">Education &amp; certification <em>timeline.</em></h2>
+          </div>
+          <ol id="certifications-timeline" class="timeline"></ol>
+          <div class="btn-group">
+            <a class="btn btn--secondary" href="courses.html">View university coursework &rarr;</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <div id="cert-modal" class="cert-modal" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title" hidden>
+      <div class="cert-modal__dialog">
+        <div class="cert-modal__top">
+          <h2 id="cert-modal-title" style="font-size: 1.25rem;">Certificate</h2>
+          <button id="cert-modal-close" class="btn btn--secondary" type="button" aria-label="Close certificate preview">Close &times;</button>
+        </div>
+        <img id="cert-modal-img" class="cert-modal__img" src="" alt="" />
+        <div id="cert-modal-details" class="cert-modal__details"></div>
+      </div>
+    </div>
+
+    <div id="site-footer-host"></div>
+    <script src="script.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Curriculum Vitae — Mahjabeen</title>
+    <meta
+      name="description"
+      content="Curriculum Vitae of Mahjabeen, BS Mathematics at Bahauddin Zakariya University, Multan, focusing on optimization, linear algebra, and machine learning."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Curriculum Vitae — Mahjabeen" />
+    <meta
+      property="og:description"
+      content="Web CV and printable PDF resume of Mahjabeen, BS Mathematics."
+    />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("mahjabeen_theme_preference");
+        var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
+  </head>
+  <body data-page="cv" data-base="">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div id="site-header-host"></div>
+
+    <main id="main-content">
+      <section class="page-hero no-print">
+        <div class="container section-header--split">
+          <div class="page-hero__inner">
+            <span class="eyebrow">Curriculum Vitae</span>
+            <h1>Academic &amp; technical <em>record.</em></h1>
+            <p class="lead">
+              A structured summary of education, projects, technical skills, and certifications. Use the button on the right to save or print a clean PDF copy.
+            </p>
+          </div>
+          <button id="cv-print-btn" class="btn btn--primary" type="button">Download / Print CV</button>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container">
+          <article class="cv-sheet">
+            <header class="cv-header">
+              <div>
+                <h1 style="font-size: 2.1rem;">Mahjabeen</h1>
+                <p id="cv-contact-meta" style="margin: 6px 0 0; color: var(--text-secondary);"></p>
+              </div>
+              <div style="font-size: 0.9rem; color: var(--text-muted);">
+                Focus: Optimization · Linear Algebra · Machine Learning
+              </div>
+            </header>
+
+            <section class="cv-section">
+              <h2>Education</h2>
+              <div id="cv-education-list"></div>
+            </section>
+
+            <section class="cv-section">
+              <h2>Experience</h2>
+              <div id="cv-experience-list"></div>
+            </section>
+
+            <section class="cv-section">
+              <h2>Areas of Interest</h2>
+              <p style="margin: 0; color: var(--text-secondary);">
+                Optimization Theory, Linear Algebra &amp; Numerical Methods, Machine Learning &amp; Generative AI, and Applied Mathematics &amp; Practical AI.
+              </p>
+            </section>
+
+            <section class="cv-section">
+              <h2>Selected Projects</h2>
+              <div id="cv-projects-list"></div>
+            </section>
+
+            <section class="cv-section">
+              <h2>Coursework &amp; Technical Skills</h2>
+              <p id="cv-skills-list" style="margin: 0; color: var(--text-secondary);"></p>
+            </section>
+
+            <section class="cv-section">
+              <h2>Certifications &amp; Training</h2>
+              <div id="cv-certs-list"></div>
+            </section>
+
+            <section class="cv-section">
+              <h2>Long-Term Objective</h2>
+              <p style="margin: 0; color: var(--text-secondary);">
+                To apply optimization, probability, and machine learning in real life—building practical software tools, data workflows, and AI applications that solve real-world problems.
+              </p>
+            </section>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer-host"></div>
+    <script src="script.js" defer></script>
+  </body>
+</html>

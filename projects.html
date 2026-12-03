@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Projects — Mahjabeen</title>
+    <meta
+      name="description"
+      content="Filterable portfolio of machine learning, AI, and mathematical modeling projects by Mahjabeen."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Projects — Mahjabeen" />
+    <meta
+      property="og:description"
+      content="Practical projects connecting mathematics, machine learning, and browser simulations."
+    />
+    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      (function () {
+        var saved = localStorage.getItem("mahjabeen_theme_preference");
+        var theme = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
+  </head>
+  <body data-page="projects" data-base="">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <div id="site-header-host"></div>
+
+    <main id="main-content">
+      <section class="page-hero">
+        <div class="container page-hero__inner">
+          <span class="eyebrow">Projects</span>
+          <h1>Applied mathematics <em>in code.</em></h1>
+          <p class="lead">
+            Projects from my <a class="inline-link" href="https://github.com/Mahjabeen903" target="_blank" rel="noopener noreferrer">GitHub profile &#8599;</a> alongside interactive mathematical tools built in vanilla JavaScript. Filter by topic below.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" aria-label="Project list">
+        <div class="container">
+          <div id="projects-filter-bar" class="filter-bar" role="group" aria-label="Filter projects by topic"></div>
+          <div id="projects-page-grid" class="cards-grid-2"></div>
+        </div>
+      </section>
+    </main>
+
+    <div id="site-footer-host"></div>
+    <script src="script.js" defer></script>
+  </body>
+</html>
